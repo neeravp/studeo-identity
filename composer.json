@@ -1,0 +1,61 @@
+{
+    "name": "studeo/identity",
+    "description": "Headless authentication, roles and profiles for Laravel, built on Fortify and Passkeys.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "illuminate/auth": "^13.0",
+        "illuminate/database": "^13.0",
+        "illuminate/support": "^13.0",
+        "illuminate/validation": "^13.0",
+        "laravel/fortify": "^1.41",
+        "laravel/passkeys": "^0.2.1",
+        "studeo/images": "^0.1"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^11.0",
+        "pestphp/pest": "^5.2",
+        "pestphp/pest-plugin-laravel": "^5.0",
+        "laravel/pint": "^1.27",
+        "studeo/check": "^0.1.0",
+        "larastan/larastan": "^3.13",
+        "laravel/sanctum": "^4.3"
+    },
+    "autoload": {
+        "psr-4": {
+            "Studeo\\Identity\\": "",
+            "Studeo\\Identity\\Database\\Factories\\": "database/factories/",
+            "Studeo\\Identity\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Studeo\\Identity\\Tests\\": "tests/",
+            "Database\\Factories\\": "tests/Fixtures/database/factories/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Studeo\\Identity\\IdentityServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "scripts": {
+        "test": [
+            "pest",
+            "@test:mysql"
+        ],
+        "test:mysql": "pest -c phpunit.mysql.xml.dist",
+        "pint": "pint --dirty --format agent",
+        "check": "vendor/bin/check",
+        "lint": "pint --test",
+        "analyse": "phpstan analyse --memory-limit=1G"
+    }
+}

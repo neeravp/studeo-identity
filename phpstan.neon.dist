@@ -1,0 +1,16 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: 8
+    paths:
+        - IdentityServiceProvider.php
+        - Models
+        - Support
+        - check.php
+        - config
+        - database
+        - tests
+    excludePaths:
+        - tests/Fixtures/Actions/*
+    treatPhpDocTypesAsCertain: false

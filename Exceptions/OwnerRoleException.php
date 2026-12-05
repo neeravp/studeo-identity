@@ -1,0 +1,17 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Studeo\Identity\Exceptions;
+
+use RuntimeException;
+
+final class OwnerRoleException extends RuntimeException
+{
+    public function __construct(string $slug)
+    {
+        parent::__construct(
+            "The role [{$slug}] is the owner role and cannot be added or removed by sync. Use the assign or revoke action instead."
+        );
+    }
+}
